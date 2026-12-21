@@ -7,11 +7,11 @@ import { validateContact } from "../src/lib/contact.ts";
 const BASE = "http://127.0.0.1:4327";
 const PAGES = [
   "/",
-  "/services/websites",
-  "/services/email-referral-automation",
-  "/services/google-chatgpt-seo",
-  "/about",
-  "/contact",
+  "/services/websites/",
+  "/services/email-referral-automation/",
+  "/services/google-chatgpt-seo/",
+  "/about/",
+  "/contact/",
 ];
 
 const failures = [];
@@ -219,14 +219,14 @@ async function runHttpTests() {
     }
   }
 
-  const badPost = await fetch(`${BASE}/api/contact`, {
+  const badPost = await fetch(`${BASE}/api/contact/`, {
     method: "POST",
     headers: { "Content-Type": "application/json", Accept: "application/json" },
     body: JSON.stringify({ name: "", email: "bad", businessName: "", helpWith: "", message: "" }),
   });
   assert(badPost.status === 400, "Invalid contact POST should return 400");
 
-  const goodPost = await fetch(`${BASE}/api/contact`, {
+  const goodPost = await fetch(`${BASE}/api/contact/`, {
     method: "POST",
     headers: { "Content-Type": "application/json", Accept: "application/json" },
     body: JSON.stringify({
@@ -252,7 +252,7 @@ async function runBrowserTests() {
   const page = await browser.newPage();
 
   await page.goto(
-    `${BASE}/contact?utm_source=google&utm_medium=cpc&utm_campaign=spring&utm_term=seo&utm_content=ad1&gclid=browser-gclid&msclkid=browser-msclkid`,
+    `${BASE}/contact/?utm_source=google&utm_medium=cpc&utm_campaign=spring&utm_term=seo&utm_content=ad1&gclid=browser-gclid&msclkid=browser-msclkid`,
     { waitUntil: "networkidle" },
   );
 
@@ -273,7 +273,7 @@ async function runBrowserTests() {
   assert(nameInvalid === "true", "Name field should be marked invalid");
 
   let posted = null;
-  await page.route("**/api/contact", async (route) => {
+  await page.route("**/api/contact/**", async (route) => {
     posted = route.request().postDataJSON();
     await route.continue();
   });

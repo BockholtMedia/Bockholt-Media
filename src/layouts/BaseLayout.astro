@@ -25,6 +25,7 @@ const organization = {
   url: siteUrl("/"),
   description:
     "Bockholt Media helps small businesses grow by building websites, automating emails (including customer referral emails), and optimizing sites to rank on Google and ChatGPT.",
+  logo: siteUrl("/brand/bockholt-monogram-light.png"),
 };
 ---
 
@@ -33,7 +34,8 @@ const organization = {
   <head>
     <meta charset="utf-8" />
     <meta name="viewport" content="width=device-width, initial-scale=1" />
-    <link rel="icon" href="/favicon.svg" type="image/svg+xml" />
+    <link rel="icon" href="/brand/bockholt-monogram-light.svg" type="image/svg+xml" />
+    <link rel="apple-touch-icon" href="/brand/bockholt-monogram-light.png" />
     <Seo title={title} description={description} path={path} noindex={noindex} />
     <Analytics />
     <JsonLd data={[organization, ...jsonLd]} />

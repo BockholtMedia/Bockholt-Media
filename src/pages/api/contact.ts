@@ -57,7 +57,7 @@ export const POST: APIRoute = async ({ request }) => {
   if (rateLimited(clientKey(request))) {
     const message = "Please wait a few minutes before sending another message.";
     if (wantsHtml(request)) {
-      return Response.redirect(new URL("/contact?error=rate", request.url), 303);
+      return Response.redirect(new URL("/contact/?error=rate", request.url), 303);
     }
     return json({ ok: false, message }, 429);
   }
@@ -72,14 +72,14 @@ export const POST: APIRoute = async ({ request }) => {
   const result = validateContact(body);
   if (!result.ok) {
     if (wantsHtml(request)) {
-      return Response.redirect(new URL("/contact?error=invalid", request.url), 303);
+      return Response.redirect(new URL("/contact/?error=invalid", request.url), 303);
     }
     return json({ ok: false, message: "Please fix the highlighted fields and try again.", errors: result.errors }, 400);
   }
 
   if (result.honeypot) {
     if (wantsHtml(request)) {
-      return Response.redirect(new URL("/contact?sent=1", request.url), 303);
+      return Response.redirect(new URL("/contact/?sent=1", request.url), 303);
     }
     return json({ ok: true, mode: "ignored", message: "Thanks — your message is on its way." });
   }
@@ -95,7 +95,7 @@ export const POST: APIRoute = async ({ request }) => {
     const message =
       "Thanks — your message was received in preview mode. A CRM webhook is not connected yet.";
     if (wantsHtml(request)) {
-      return Response.redirect(new URL("/contact?sent=demo", request.url), 303);
+      return Response.redirect(new URL("/contact/?sent=demo", request.url), 303);
     }
     return json({ ok: true, mode: "demo", message });
   }
@@ -122,7 +122,7 @@ export const POST: APIRoute = async ({ request }) => {
 
   const message = "Thanks — your message is on its way.";
   if (wantsHtml(request)) {
-    return Response.redirect(new URL("/contact?sent=1", request.url), 303);
+    return Response.redirect(new URL("/contact/?sent=1", request.url), 303);
   }
   return json({ ok: true, mode: "webhook", message });
 };

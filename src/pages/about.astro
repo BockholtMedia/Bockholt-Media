@@ -7,7 +7,7 @@ import { PLACEHOLDERS, SITE_NAME, siteUrl } from "../lib/site";
 const title = "About Bockholt Media";
 const description =
   "Learn how Bockholt Media approaches websites, automated and referral emails, and Google and ChatGPT search optimization for small businesses.";
-const path = "/about";
+const path = "/about/";
 
 const jsonLd = [
   {
@@ -38,7 +38,7 @@ const jsonLd = [
     </p>
 
     <section class="mt-12 grid gap-5 md:grid-cols-2">
-      <div class="rounded-[1.75rem] border border-line bg-card p-6">
+      <div class="rounded-2xl border border-line bg-card p-6">
         <h2 class="font-display text-3xl font-semibold">Approach</h2>
         <p class="mt-4 text-base leading-7 text-muted">
           Start with the business, not a pile of tactics. A useful website, emails that follow up, and pages that search tools can understand work better together than as disconnected projects.
@@ -47,7 +47,7 @@ const jsonLd = [
           The first step is a conversation through the contact form. From there, the work can focus on one service or all three.
         </p>
       </div>
-      <div class="rounded-[1.75rem] bg-ink p-6 text-paper">
+      <div class="rounded-2xl bg-ink p-6 text-paper">
         <h2 class="font-display text-3xl font-semibold">Values</h2>
         <ul class="mt-4 space-y-3 text-base leading-7 text-paper/85">
           <li>Say what the business does in plain language.</li>
@@ -59,8 +59,8 @@ const jsonLd = [
     </section>
 
     <section class="mt-8 grid gap-5 md:grid-cols-2">
-      <div class="rounded-[1.75rem] border border-dashed border-[#b08948] bg-[#fff7e8] p-6">
-        <p class="text-xs font-semibold uppercase tracking-[0.16em] text-[#6b4a12]">Placeholder</p>
+      <div class="rounded-2xl border border-dashed border-gold bg-sand p-6">
+        <p class="text-xs font-semibold uppercase tracking-[0.16em] text-ink">Placeholder</p>
         <h2 class="font-display mt-2 text-3xl font-semibold">Founder story</h2>
         <p class="mt-4 text-base leading-7 text-muted">
           <Placeholder label={PLACEHOLDERS.founderStory} />
@@ -69,8 +69,8 @@ const jsonLd = [
           This block is reserved for the real founder story. It will be replaced with confirmed details.
         </p>
       </div>
-      <div class="rounded-[1.75rem] border border-dashed border-[#b08948] bg-[#fff7e8] p-6">
-        <p class="text-xs font-semibold uppercase tracking-[0.16em] text-[#6b4a12]">Placeholder</p>
+      <div class="rounded-2xl border border-dashed border-gold bg-sand p-6">
+        <p class="text-xs font-semibold uppercase tracking-[0.16em] text-ink">Placeholder</p>
         <h2 class="font-display mt-2 text-3xl font-semibold">Service area</h2>
         <p class="mt-4 text-base leading-7 text-muted">
           <Placeholder label={PLACEHOLDERS.serviceArea} />
@@ -82,7 +82,7 @@ const jsonLd = [
     </section>
 
     <div class="mt-12">
-      <a href="/contact" class="rounded-full bg-coral px-6 py-3 font-semibold text-white no-underline hover:bg-coral-bright">Contact Bockholt Media</a>
+      <a href="/contact/" class="btn btn-primary">Contact Bockholt Media</a>
     </div>
   </article>
 </BaseLayout>

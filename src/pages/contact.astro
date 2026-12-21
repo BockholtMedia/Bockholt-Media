@@ -8,7 +8,7 @@ import { PLACEHOLDERS, siteUrl } from "../lib/site";
 const title = "Contact Bockholt Media";
 const description =
   "Contact Bockholt Media about a small business website, automated and referral emails, or Google and ChatGPT search optimization.";
-const path = "/contact";
+const path = "/contact/";
 const sent = Astro.url.searchParams.get("sent");
 const error = Astro.url.searchParams.get("error");
 
@@ -37,9 +37,9 @@ const jsonLd = [
     <div class="grid gap-10 lg:grid-cols-[0.85fr_1.15fr] lg:items-start">
       <div>
         <p class="text-sm font-semibold uppercase tracking-[0.16em] text-coral">Contact</p>
-        <h1 class="font-display mt-3 text-4xl font-semibold tracking-tight sm:text-5xl">Tell us what you want to grow</h1>
+        <h1 class="font-display mt-3 text-4xl font-bold tracking-tight sm:text-5xl">Tell us what you want to grow</h1>
         <p class="mt-4 text-lg leading-8 text-muted">
-          The contact form is the main way to reach Bockholt Media. Share the basics and what you need help with.
+          Get found. Get followed up. Get referred. The contact form is the main way to reach Bockholt Media. Share the basics and what you need help with.
         </p>
         <dl class="mt-8 space-y-4 text-sm">
           <div>
@@ -49,6 +49,10 @@ const jsonLd = [
           <div>
             <dt class="font-semibold text-ink">Service area</dt>
             <dd class="mt-1"><Placeholder label={PLACEHOLDERS.serviceArea} /></dd>
+          </div>
+          <div>
+            <dt class="font-semibold text-ink">Phone</dt>
+            <dd class="mt-1"><Placeholder label={PLACEHOLDERS.phone} /></dd>
           </div>
         </dl>
         {

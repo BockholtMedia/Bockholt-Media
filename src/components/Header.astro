@@ -1,14 +1,14 @@
 ---
-import { NAV, SITE_NAME } from "../lib/site";
+import BrandLogo from "./BrandLogo.astro";
+import { NAV } from "../lib/site";
 
-const path = Astro.url.pathname.replace(/\/$/, "") || "/";
+const path = Astro.url.pathname.endsWith("/") ? Astro.url.pathname : `${Astro.url.pathname}/`;
 ---
 
 <header class="sticky top-0 z-40 border-b border-line/80 bg-paper/90 backdrop-blur-md">
-  <div class="mx-auto flex max-w-6xl items-center justify-between gap-4 px-4 py-3 sm:px-6">
-    <a href="/" class="flex items-center gap-2 no-underline">
-      <span class="grid h-10 w-10 place-items-center rounded-2xl bg-ink text-sm font-bold tracking-tight text-paper">BM</span>
-      <span class="font-display text-lg font-semibold tracking-tight text-ink">{SITE_NAME}</span>
+  <div class="mx-auto flex max-w-[1200px] items-center justify-between gap-4 px-4 py-3 sm:px-6">
+    <a href="/" class="flex min-w-[140px] items-center no-underline" aria-label="Bockholt Media home">
+      <BrandLogo variant="light" />
     </a>
 
     <nav class="hidden items-center gap-1 md:flex" aria-label="Primary">
@@ -29,19 +29,16 @@ const path = Astro.url.pathname.replace(/\/$/, "") || "/";
           );
         })
       }
-      <a
-        href="/contact"
-        class="ml-2 rounded-full bg-coral px-4 py-2 text-sm font-semibold text-white no-underline shadow-sm transition hover:bg-coral-bright"
-      >
+      <a href="/contact/" class="btn btn-primary ml-2">
         Start a project
       </a>
     </nav>
 
     <details class="relative md:hidden" data-mobile-nav>
-      <summary class="cursor-pointer list-none rounded-full border border-line bg-card px-4 py-2 text-sm font-semibold text-ink" aria-expanded="false" aria-controls="mobile-nav">
+      <summary class="cursor-pointer list-none rounded-[10px] border border-line bg-card px-4 py-2 text-sm font-semibold text-ink" aria-expanded="false" aria-controls="mobile-nav">
         Menu
       </summary>
-      <div class="absolute right-0 mt-2 w-64 rounded-2xl border border-line bg-card p-3 shadow-lg">
+      <div class="absolute right-0 mt-2 w-64 rounded-2xl border border-line bg-card p-3 shadow-[0_8px_20px_rgba(15,23,42,0.06)]">
         <nav id="mobile-nav" class="flex flex-col gap-1" aria-label="Mobile">
           {
             NAV.map((item) => (
@@ -50,7 +47,7 @@ const path = Astro.url.pathname.replace(/\/$/, "") || "/";
               </a>
             ))
           }
-          <a href="/contact" class="mt-1 rounded-xl bg-coral px-3 py-2 text-center text-sm font-semibold text-white no-underline">
+          <a href="/contact/" class="btn btn-primary mt-1">
             Start a project
           </a>
         </nav>

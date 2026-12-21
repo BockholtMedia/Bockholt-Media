@@ -11,7 +11,7 @@ const useCloudflare =
 
 export default defineConfig({
   site,
-  trailingSlash: "never",
+  trailingSlash: "always",
   output: "static",
   session: false,
   server: {

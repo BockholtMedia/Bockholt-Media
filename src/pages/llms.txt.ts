@@ -10,7 +10,7 @@ export const GET: APIRoute = () => {
 
 - Name: ${SITE_NAME}
 - Service area: ${PLACEHOLDERS.serviceArea}
-- Contact: use the form at ${siteUrl("/contact")}
+- Contact: use the form at ${siteUrl("/contact/")}
 - Contact email: ${PLACEHOLDERS.contactEmail}
 
 ## Core services
@@ -20,11 +20,11 @@ ${SERVICES.map((service) => `- [${service.name}](${siteUrl(service.href)}): ${se
 ## Key pages
 
 - [Home](${siteUrl("/")}): Overview of ${SITE_NAME}, services, how it works, FAQ, and contact form.
-- [Small Business Websites](${siteUrl("/services/websites")}): Website service details and FAQs.
-- [Automated & Referral Emails](${siteUrl("/services/email-referral-automation")}): Follow-up, retention, and referral email service details and FAQs.
-- [Google & ChatGPT Search Optimization](${siteUrl("/services/google-chatgpt-seo")}): SEO, AEO, and GEO explained in plain English.
-- [About](${siteUrl("/about")}): Approach, values, and placeholder founder and service-area details.
-- [Contact](${siteUrl("/contact")}): Contact form for new inquiries.
+- [Small Business Websites](${siteUrl("/services/websites/")}): Website service details and FAQs.
+- [Automated & Referral Emails](${siteUrl("/services/email-referral-automation/")}): Follow-up, retention, and referral email service details and FAQs.
+- [Google & ChatGPT Search Optimization](${siteUrl("/services/google-chatgpt-seo/")}): SEO, AEO, and GEO explained in plain English.
+- [About](${siteUrl("/about/")}): Approach, values, and placeholder founder and service-area details.
+- [Contact](${siteUrl("/contact/")}): Contact form for new inquiries.
 
 ## Notes for citation
 

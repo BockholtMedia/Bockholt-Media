@@ -10,7 +10,7 @@ interface Props {
 
 const { title, description, path, noindex = false } = Astro.props;
 const canonical = siteUrl(path);
-const ogImage = siteUrl("/og.png");
+const ogImage = siteUrl("/brand/bockholt-monogram-light.png");
 const gsc = import.meta.env.PUBLIC_GSC_VERIFICATION;
 ---
 

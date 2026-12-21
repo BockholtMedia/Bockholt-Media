@@ -1,0 +1,32 @@
+---
+interface Props {
+  variant?: "light" | "dark";
+  class?: string;
+}
+
+const { variant = "light", class: className = "h-12 w-auto min-w-[140px]" } = Astro.props;
+const wordmark = variant === "dark" ? "#F8FAFC" : "#0F172A";
+const media = variant === "dark" ? "#EAB308" : "#047857";
+const badgeStroke = variant === "dark" ? "#EAB308" : "none";
+---
+
+<svg
+  class={className}
+  viewBox="0 0 468 156"
+  width="168"
+  height="56"
+  role="img"
+  aria-label="Bockholt Media"
+>
+  <g transform="translate(14, 14)">
+    <rect x="0" y="0" width="128" height="128" rx="30" fill="#059669" stroke={badgeStroke} stroke-width={variant === "dark" ? "2.8" : "0"} />
+    <text x="46" y="70" text-anchor="middle" font-family="Fraunces Variable, Fraunces, Georgia, serif" font-weight="600" font-size="60" fill="#F8FAFC">B</text>
+    <text x="77" y="99" text-anchor="middle" font-family="Fraunces Variable, Fraunces, Georgia, serif" font-weight="600" font-size="58" fill="#F8FAFC">M</text>
+    <path d="M 92 78 C 92 87 93 88 102 88 C 93 88 92 89 92 98 C 92 89 91 88 82 88 C 91 88 92 87 92 78 Z" fill="#EAB308"></path>
+  </g>
+  <g transform="translate(166, 0)">
+    <text x="0" y="88" font-family="Fraunces Variable, Fraunces, Georgia, serif" font-weight="700" font-size="60" letter-spacing="-1.2" fill={wordmark}>Bockholt</text>
+    <rect x="2" y="103" width="34" height="4.2" rx="2.1" fill="#EAB308"></rect>
+    <text x="46" y="114" font-family="Outfit Variable, Outfit, Helvetica Neue, Arial, sans-serif" font-weight="700" font-size="21" letter-spacing="7.5" fill={media}>MEDIA</text>
+  </g>
+</svg>
