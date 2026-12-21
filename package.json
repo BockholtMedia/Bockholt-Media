@@ -6,8 +6,8 @@
   "description": "Bockholt Media marketing website",
   "scripts": {
     "dev": "astro dev",
-    "build": "astro check && astro build",
-    "build:cloudflare": "DEPLOY_TARGET=cloudflare astro check && DEPLOY_TARGET=cloudflare astro build",
+    "build": "astro check && astro build && node scripts/copy-client-to-dist.mjs",
+    "build:cloudflare": "DEPLOY_TARGET=cloudflare astro check && DEPLOY_TARGET=cloudflare astro build && node scripts/copy-client-to-dist.mjs",
     "preview": "astro preview",
     "start": "node ./dist/server/entry.mjs",
     "test": "tsx tests/verify.mjs",

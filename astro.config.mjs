@@ -13,6 +13,9 @@ export default defineConfig({
   trailingSlash: "never",
   output: "static",
   session: false,
+  server: {
+    host: true,
+  },
   adapter: useCloudflare
     ? cloudflare()
     : node({
