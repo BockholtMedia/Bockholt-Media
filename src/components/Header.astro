@@ -1,0 +1,69 @@
+---
+import { NAV, SITE_NAME } from "../lib/site";
+
+const path = Astro.url.pathname.replace(/\/$/, "") || "/";
+---
+
+<header class="sticky top-0 z-40 border-b border-line/80 bg-paper/90 backdrop-blur-md">
+  <div class="mx-auto flex max-w-6xl items-center justify-between gap-4 px-4 py-3 sm:px-6">
+    <a href="/" class="flex items-center gap-2 no-underline">
+      <span class="grid h-10 w-10 place-items-center rounded-2xl bg-ink text-sm font-bold tracking-tight text-paper">BM</span>
+      <span class="font-display text-lg font-semibold tracking-tight text-ink">{SITE_NAME}</span>
+    </a>
+
+    <nav class="hidden items-center gap-1 md:flex" aria-label="Primary">
+      {
+        NAV.map((item) => {
+          const current = path === item.href;
+          return (
+            <a
+              href={item.href}
+              class:list={[
+                "rounded-full px-3 py-2 text-sm font-medium no-underline transition",
+                current ? "bg-sand text-ink" : "text-muted hover:bg-sand/70 hover:text-ink",
+              ]}
+              aria-current={current ? "page" : undefined}
+            >
+              {item.label}
+            </a>
+          );
+        })
+      }
+      <a
+        href="/contact"
+        class="ml-2 rounded-full bg-coral px-4 py-2 text-sm font-semibold text-white no-underline shadow-sm transition hover:bg-coral-bright"
+      >
+        Start a project
+      </a>
+    </nav>
+
+    <details class="relative md:hidden" data-mobile-nav>
+      <summary class="cursor-pointer list-none rounded-full border border-line bg-card px-4 py-2 text-sm font-semibold text-ink" aria-expanded="false" aria-controls="mobile-nav">
+        Menu
+      </summary>
+      <div class="absolute right-0 mt-2 w-64 rounded-2xl border border-line bg-card p-3 shadow-lg">
+        <nav id="mobile-nav" class="flex flex-col gap-1" aria-label="Mobile">
+          {
+            NAV.map((item) => (
+              <a href={item.href} class="rounded-xl px-3 py-2 text-sm font-medium text-ink no-underline hover:bg-sand">
+                {item.label}
+              </a>
+            ))
+          }
+          <a href="/contact" class="mt-1 rounded-xl bg-coral px-3 py-2 text-center text-sm font-semibold text-white no-underline">
+            Start a project
+          </a>
+        </nav>
+      </div>
+    </details>
+  </div>
+</header>
+
+<script>
+  document.querySelectorAll<HTMLDetailsElement>("[data-mobile-nav]").forEach((details) => {
+    const summary = details.querySelector("summary");
+    const sync = () => summary?.setAttribute("aria-expanded", details.open ? "true" : "false");
+    details.addEventListener("toggle", sync);
+    sync();
+  });
+</script>

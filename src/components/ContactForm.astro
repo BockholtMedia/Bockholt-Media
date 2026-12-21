@@ -1,0 +1,244 @@
+---
+import { HELP_OPTIONS } from "../lib/contact";
+
+interface Props {
+  id?: string;
+  heading?: string;
+  intro?: string;
+}
+
+const {
+  id = "contact-form",
+  heading = "Tell us what you need",
+  intro = "Share a few details. This form is the main way to reach Bockholt Media.",
+} = Astro.props;
+---
+
+<section class="rounded-[2rem] border border-line bg-card p-5 shadow-[0_20px_50px_rgba(22,19,16,0.06)] sm:p-8" aria-labelledby={`${id}-heading`}>
+  <h2 id={`${id}-heading`} class="font-display text-3xl font-semibold tracking-tight">{heading}</h2>
+  <p class="mt-2 max-w-2xl text-sm leading-6 text-muted sm:text-base">{intro}</p>
+
+  <form
+    id={id}
+    class="contact-form mt-6 grid gap-4"
+    method="post"
+    action="/api/contact"
+    novalidate
+    data-contact-form
+  >
+    <div class="grid gap-4 sm:grid-cols-2">
+      <div>
+        <label class="mb-1.5 block text-sm font-semibold" for={`${id}-name`}>Name</label>
+        <input
+          class="w-full rounded-2xl border border-line bg-paper px-4 py-3 text-ink"
+          id={`${id}-name`}
+          name="name"
+          type="text"
+          autocomplete="name"
+          required
+          maxlength="120"
+          aria-describedby={`${id}-name-error`}
+        />
+        <p class="mt-1 hidden text-sm text-coral" id={`${id}-name-error`} data-error-for="name"></p>
+      </div>
+      <div>
+        <label class="mb-1.5 block text-sm font-semibold" for={`${id}-email`}>Email</label>
+        <input
+          class="w-full rounded-2xl border border-line bg-paper px-4 py-3 text-ink"
+          id={`${id}-email`}
+          name="email"
+          type="email"
+          autocomplete="email"
+          required
+          maxlength="254"
+          aria-describedby={`${id}-email-error`}
+        />
+        <p class="mt-1 hidden text-sm text-coral" id={`${id}-email-error`} data-error-for="email"></p>
+      </div>
+    </div>
+
+    <div class="grid gap-4 sm:grid-cols-2">
+      <div>
+        <label class="mb-1.5 block text-sm font-semibold" for={`${id}-business`}>Business Name</label>
+        <input
+          class="w-full rounded-2xl border border-line bg-paper px-4 py-3 text-ink"
+          id={`${id}-business`}
+          name="businessName"
+          type="text"
+          autocomplete="organization"
+          required
+          maxlength="160"
+          aria-describedby={`${id}-business-error`}
+        />
+        <p class="mt-1 hidden text-sm text-coral" id={`${id}-business-error`} data-error-for="businessName"></p>
+      </div>
+      <div>
+        <label class="mb-1.5 block text-sm font-semibold" for={`${id}-website`}>
+          Website URL <span class="font-normal text-muted">(optional)</span>
+        </label>
+        <input
+          class="w-full rounded-2xl border border-line bg-paper px-4 py-3 text-ink"
+          id={`${id}-website`}
+          name="websiteUrl"
+          type="text"
+          inputmode="url"
+          autocomplete="url"
+          maxlength="300"
+          aria-describedby={`${id}-website-error`}
+        />
+        <p class="mt-1 hidden text-sm text-coral" id={`${id}-website-error`} data-error-for="websiteUrl"></p>
+      </div>
+    </div>
+
+    <div>
+      <label class="mb-1.5 block text-sm font-semibold" for={`${id}-help`}>What You Need Help With</label>
+      <select
+        class="w-full rounded-2xl border border-line bg-paper px-4 py-3 text-ink"
+        id={`${id}-help`}
+        name="helpWith"
+        required
+        aria-describedby={`${id}-help-error`}
+      >
+        <option value="">Choose one</option>
+        {HELP_OPTIONS.map((option) => <option value={option.value}>{option.label}</option>)}
+      </select>
+      <p class="mt-1 hidden text-sm text-coral" id={`${id}-help-error`} data-error-for="helpWith"></p>
+    </div>
+
+    <div>
+      <label class="mb-1.5 block text-sm font-semibold" for={`${id}-message`}>Message</label>
+      <textarea
+        class="min-h-32 w-full rounded-2xl border border-line bg-paper px-4 py-3 text-ink"
+        id={`${id}-message`}
+        name="message"
+        required
+        maxlength="4000"
+        aria-describedby={`${id}-message-error`}></textarea>
+      <p class="mt-1 hidden text-sm text-coral" id={`${id}-message-error`} data-error-for="message"></p>
+    </div>
+
+    <div class="hidden" aria-hidden="true">
+      <label for={`${id}-fax`}>Company fax</label>
+      <input id={`${id}-fax`} name="companyFax" type="text" tabindex="-1" autocomplete="off" />
+    </div>
+
+    <p class="hidden rounded-2xl bg-sand px-4 py-3 text-sm text-ink" data-form-status role="status" aria-live="polite"></p>
+
+    <button
+      class="inline-flex items-center justify-center rounded-full bg-coral px-6 py-3 text-base font-semibold text-white transition hover:bg-coral-bright disabled:cursor-wait disabled:opacity-70"
+      type="submit"
+    >
+      Send message
+    </button>
+  </form>
+</section>
+
+<script>
+  import { captureAttribution, readAttribution } from "../lib/attribution";
+  import { validateContact, type FieldErrors } from "../lib/contact";
+
+  function setFieldState(form: HTMLFormElement, errors: FieldErrors) {
+    const fields = ["name", "email", "businessName", "websiteUrl", "helpWith", "message"] as const;
+    for (const field of fields) {
+      const input = form.elements.namedItem(field);
+      const errorEl = form.querySelector(`[data-error-for="${field}"]`);
+      const message = errors[field];
+      if (input instanceof HTMLElement) {
+        input.setAttribute("aria-invalid", message ? "true" : "false");
+      }
+      if (errorEl instanceof HTMLElement) {
+        errorEl.textContent = message ?? "";
+        errorEl.classList.toggle("hidden", !message);
+      }
+    }
+  }
+
+  function showStatus(form: HTMLFormElement, message: string, tone: "ok" | "error") {
+    const status = form.querySelector("[data-form-status]");
+    if (!(status instanceof HTMLElement)) return;
+    status.textContent = message;
+    status.classList.remove("hidden", "bg-sand", "bg-teal/10", "text-teal-deep", "text-coral");
+    if (tone === "ok") {
+      status.classList.add("bg-teal/10", "text-teal-deep");
+    } else {
+      status.classList.add("bg-sand", "text-coral");
+    }
+  }
+
+  document.querySelectorAll<HTMLFormElement>("[data-contact-form]").forEach((form) => {
+    form.addEventListener("submit", async (event) => {
+      event.preventDefault();
+      const formData = new FormData(form);
+      const attribution = captureAttribution(
+        window.location.search,
+        window.location.href,
+        document.referrer,
+        window.sessionStorage,
+      );
+      const payload = {
+        name: String(formData.get("name") ?? ""),
+        email: String(formData.get("email") ?? ""),
+        businessName: String(formData.get("businessName") ?? ""),
+        websiteUrl: String(formData.get("websiteUrl") ?? ""),
+        helpWith: String(formData.get("helpWith") ?? ""),
+        message: String(formData.get("message") ?? ""),
+        companyFax: String(formData.get("companyFax") ?? ""),
+        attribution: {
+          ...readAttribution(window.sessionStorage),
+          ...attribution,
+        },
+      };
+
+      const result = validateContact(payload);
+      if (!result.ok) {
+        setFieldState(form, result.errors);
+        showStatus(form, "Please fix the highlighted fields and try again.", "error");
+        const firstInvalid = form.querySelector<HTMLElement>("[aria-invalid='true']");
+        firstInvalid?.focus();
+        return;
+      }
+
+      setFieldState(form, {});
+      const button = form.querySelector("button[type='submit']");
+      if (button instanceof HTMLButtonElement) button.disabled = true;
+      showStatus(form, "Sending your message…", "ok");
+
+      try {
+        const response = await fetch("/api/contact", {
+          method: "POST",
+          headers: {
+            "Content-Type": "application/json",
+            Accept: "application/json",
+          },
+          body: JSON.stringify(payload),
+        });
+        const data = (await response.json()) as {
+          ok?: boolean;
+          mode?: string;
+          message?: string;
+          errors?: FieldErrors;
+        };
+
+        if (!response.ok || !data.ok) {
+          if (data.errors) setFieldState(form, data.errors);
+          showStatus(form, data.message || "Something went wrong. Please try again.", "error");
+          return;
+        }
+
+        form.reset();
+        showStatus(
+          form,
+          data.message ||
+            (data.mode === "demo"
+              ? "Thanks — your message was received in preview mode. A CRM webhook is not connected yet."
+              : "Thanks — your message is on its way."),
+          "ok",
+        );
+      } catch {
+        showStatus(form, "We could not send that just now. Please try again.", "error");
+      } finally {
+        if (button instanceof HTMLButtonElement) button.disabled = false;
+      }
+    });
+  });
+</script>

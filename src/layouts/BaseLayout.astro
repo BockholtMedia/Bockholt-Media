@@ -1,0 +1,55 @@
+---
+import "../styles/global.css";
+import Analytics from "../components/Analytics.astro";
+import AnalyticsNoscript from "../components/AnalyticsNoscript.astro";
+import Footer from "../components/Footer.astro";
+import Header from "../components/Header.astro";
+import JsonLd from "../components/JsonLd.astro";
+import Seo from "../components/Seo.astro";
+import { SITE_NAME, siteUrl } from "../lib/site";
+
+interface Props {
+  title: string;
+  description: string;
+  path: string;
+  noindex?: boolean;
+  jsonLd?: Record<string, unknown>[];
+}
+
+const { title, description, path, noindex = false, jsonLd = [] } = Astro.props;
+
+const organization = {
+  "@context": "https://schema.org",
+  "@type": ["Organization", "ProfessionalService"],
+  name: SITE_NAME,
+  url: siteUrl("/"),
+  description:
+    "Bockholt Media helps small businesses grow by building websites, automating emails (including customer referral emails), and optimizing sites to rank on Google and ChatGPT.",
+};
+---
+
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <link rel="icon" href="/favicon.svg" type="image/svg+xml" />
+    <Seo title={title} description={description} path={path} noindex={noindex} />
+    <Analytics />
+    <JsonLd data={[organization, ...jsonLd]} />
+  </head>
+  <body class="min-h-screen antialiased">
+    <AnalyticsNoscript />
+    <a class="skip-link" href="#main">Skip to content</a>
+    <Header />
+    <main id="main">
+      <slot />
+    </main>
+    <Footer />
+    <script>
+      import { captureAttribution } from "../lib/attribution";
+
+      captureAttribution(window.location.search, window.location.href, document.referrer, window.sessionStorage);
+    </script>
+  </body>
+</html>

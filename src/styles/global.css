@@ -1,0 +1,70 @@
+@import "tailwindcss";
+@import "@fontsource-variable/fraunces";
+@import "@fontsource-variable/outfit";
+
+@theme {
+  --font-display: "Fraunces Variable", Fraunces, Georgia, serif;
+  --font-sans: "Outfit Variable", Outfit, ui-sans-serif, system-ui, sans-serif;
+  --color-ink: #161310;
+  --color-paper: #fbf6ee;
+  --color-sand: #f0e4d2;
+  --color-card: #fffdf9;
+  --color-coral: #b42318;
+  --color-coral-bright: #9a1f16;
+  --color-teal: #0f6e62;
+  --color-teal-deep: #0b534a;
+  --color-gold: #c49212;
+  --color-muted: #5c564e;
+  --color-line: #e4d7c5;
+}
+
+html {
+  scroll-behavior: smooth;
+}
+
+body {
+  background:
+    radial-gradient(1200px 500px at 100% -10%, rgba(226, 74, 43, 0.12), transparent 55%),
+    radial-gradient(900px 420px at -10% 20%, rgba(15, 110, 98, 0.1), transparent 50%),
+    var(--color-paper);
+  color: var(--color-ink);
+  font-family: var(--font-sans);
+}
+
+:focus-visible {
+  outline: 3px solid var(--color-teal);
+  outline-offset: 3px;
+}
+
+.font-display {
+  font-family: var(--font-display);
+  font-optical-sizing: auto;
+}
+
+.placeholder-chip {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.35rem;
+  border: 1.5px dashed #b08948;
+  background: #fff7e8;
+  color: #6b4a12;
+  border-radius: 999px;
+  padding: 0.15rem 0.65rem;
+  font-size: 0.85rem;
+  font-weight: 600;
+}
+
+.skip-link {
+  position: absolute;
+  left: 1rem;
+  top: -3rem;
+  z-index: 80;
+  background: var(--color-ink);
+  color: white;
+  padding: 0.6rem 0.9rem;
+  border-radius: 0.6rem;
+}
+
+.skip-link:focus {
+  top: 1rem;
+}
