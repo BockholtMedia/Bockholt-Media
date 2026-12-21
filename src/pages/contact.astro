@@ -1,0 +1,83 @@
+---
+import Breadcrumbs from "../components/Breadcrumbs.astro";
+import ContactForm from "../components/ContactForm.astro";
+import Placeholder from "../components/Placeholder.astro";
+import BaseLayout from "../layouts/BaseLayout.astro";
+import { PLACEHOLDERS, siteUrl } from "../lib/site";
+
+const title = "Contact Bockholt Media";
+const description =
+  "Contact Bockholt Media about a small business website, automated and referral emails, or Google and ChatGPT search optimization.";
+const path = "/contact/";
+const sent = Astro.url.searchParams.get("sent");
+const error = Astro.url.searchParams.get("error");
+
+const jsonLd = [
+  {
+    "@context": "https://schema.org",
+    "@type": "ContactPage",
+    name: title,
+    url: siteUrl(path),
+    description,
+  },
+  {
+    "@context": "https://schema.org",
+    "@type": "BreadcrumbList",
+    itemListElement: [
+      { "@type": "ListItem", position: 1, name: "Home", item: siteUrl("/") },
+      { "@type": "ListItem", position: 2, name: "Contact", item: siteUrl(path) },
+    ],
+  },
+];
+---
+
+<BaseLayout title={title} description={description} path={path} jsonLd={jsonLd}>
+  <article class="mx-auto max-w-6xl px-4 py-12 sm:px-6">
+    <Breadcrumbs items={[{ href: "/", label: "Home" }, { href: path, label: "Contact" }]} />
+    <div class="grid gap-10 lg:grid-cols-[0.85fr_1.15fr] lg:items-start">
+      <div>
+        <p class="text-sm font-semibold uppercase tracking-[0.16em] text-coral">Contact</p>
+        <h1 class="font-display mt-3 text-4xl font-bold tracking-tight sm:text-5xl">Tell us what you want to grow</h1>
+        <p class="mt-4 text-lg leading-8 text-muted">
+          Get found. Get followed up. Get referred. The contact form is the main way to reach Bockholt Media. Share the basics and what you need help with.
+        </p>
+        <dl class="mt-8 space-y-4 text-sm">
+          <div>
+            <dt class="font-semibold text-ink">Email</dt>
+            <dd class="mt-1"><Placeholder label={PLACEHOLDERS.contactEmail} /></dd>
+          </div>
+          <div>
+            <dt class="font-semibold text-ink">Service area</dt>
+            <dd class="mt-1"><Placeholder label={PLACEHOLDERS.serviceArea} /></dd>
+          </div>
+          <div>
+            <dt class="font-semibold text-ink">Phone</dt>
+            <dd class="mt-1"><Placeholder label={PLACEHOLDERS.phone} /></dd>
+          </div>
+        </dl>
+        {
+          sent === "demo" && (
+            <p class="mt-6 rounded-2xl bg-teal/10 px-4 py-3 text-sm text-teal-deep" role="status">
+              Thanks — your message was received in preview mode. A CRM webhook is not connected yet.
+            </p>
+          )
+        }
+        {
+          sent === "1" && (
+            <p class="mt-6 rounded-2xl bg-teal/10 px-4 py-3 text-sm text-teal-deep" role="status">
+              Thanks — your message is on its way.
+            </p>
+          )
+        }
+        {
+          error && (
+            <p class="mt-6 rounded-2xl bg-sand px-4 py-3 text-sm text-coral" role="alert">
+              We could not send that form. Please check the fields and try again.
+            </p>
+          )
+        }
+      </div>
+      <ContactForm id="contact-page-form" heading="Contact form" intro="Required fields are checked before the message is sent." />
+    </div>
+  </article>
+</BaseLayout>

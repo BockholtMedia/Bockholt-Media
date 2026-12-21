@@ -1,0 +1,18 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 468 156" width="468" height="156" role="img" aria-label="Bockholt Media Logo">
+  <style>
+    @import url('https://fonts.googleapis.com/css2?family=Fraunces:opsz,wght@9..144,600;9..144,700&amp;family=Outfit:wght@600;700&amp;display=swap');
+  </style>
+  <!-- Concept 1 Monogram Badge -->
+  <g transform="translate(14, 14)">
+    <rect x="0" y="0" width="128" height="128" rx="30" fill="#059669" stroke="#EAB308" stroke-width="2.8"/>
+    <text x="46" y="70" text-anchor="middle" font-family="'Fraunces', Georgia, serif" font-weight="600" font-size="60" fill="#F8FAFC">B</text>
+    <text x="77" y="99" text-anchor="middle" font-family="'Fraunces', Georgia, serif" font-weight="600" font-size="58" fill="#F8FAFC">M</text>
+    <path d="M 92 78 C 92 87 93 88 102 88 C 93 88 92 89 92 98 C 92 89 91 88 82 88 C 91 88 92 87 92 78 Z" fill="#EAB308"/>
+  </g>
+  <!-- Horizontal Wordmark -->
+  <g transform="translate(166, 0)">
+    <text x="0" y="88" font-family="'Fraunces', Georgia, serif" font-weight="700" font-size="60" letter-spacing="-1.2" fill="#F8FAFC">Bockholt</text>
+    <rect x="2" y="103" width="34" height="4.2" rx="2.1" fill="#EAB308"/>
+    <text x="46" y="114" font-family="'Outfit', 'Helvetica Neue', Arial, sans-serif" font-weight="700" font-size="21" letter-spacing="7.5" fill="#EAB308">MEDIA</text>
+  </g>
+</svg>
