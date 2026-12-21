@@ -6,7 +6,8 @@ import node from "@astrojs/node";
 import cloudflare from "@astrojs/cloudflare";
 
 const site = process.env.PUBLIC_SITE_URL || "https://your-domain.example";
-const useCloudflare = process.env.DEPLOY_TARGET === "cloudflare";
+const useCloudflare =
+  process.env.DEPLOY_TARGET === "cloudflare" || process.env.WORKERS_CI === "1";
 
 export default defineConfig({
   site,

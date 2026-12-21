@@ -77,6 +77,6 @@ npm run build:cloudflare
 npx cf deploy --prebuilt
 ```
 
-`@astrojs/cloudflare` v15 writes Build Output to `.cloudflare/output/v1/`, not `dist/`. Preview deployments use `npx cf previews deploy --prebuilt`. Wrangler 4 refuses `wrangler preview` when that Build Output is present.
+`@astrojs/cloudflare` v15 writes Build Output to `.cloudflare/output/v1/`, not `dist/`. Preview deployments use `npx cf previews deploy`, which rebuilds with Preview Build Output. `npx cf previews deploy --prebuilt` only works after that preview build. Wrangler 4 refuses `wrangler preview` when that Build Output is present.
 
 Set `PUBLIC_SITE_URL` to the live domain before the production build so canonical URLs, the sitemap, `robots.txt`, and `llms.txt` are correct.
